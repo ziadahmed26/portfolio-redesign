@@ -33,19 +33,7 @@
     .hero-card{position:relative;padding:28px;border:1px solid rgba(198,166,107,.28);border-radius:24px;background:linear-gradient(145deg,rgba(34,30,23,.96),rgba(16,18,23,.96));box-shadow:0 25px 80px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.035);animation:card-arrive 1s cubic-bezier(.2,.75,.25,1) .28s both,card-float 8s ease-in-out 1.4s infinite}
     .hero-card:before{content:'';position:absolute;inset:-1px;border-radius:24px;background:linear-gradient(135deg,rgba(198,166,107,.32),transparent 45%,rgba(234,217,184,.12));z-index:-1;filter:blur(16px)}
 
-    .hero-card{transform-style:preserve-3d;will-change:transform;transition:transform .22s ease-out}
-    .chess-king{position:absolute;right:22px;top:18px;width:112px;height:148px;z-index:2;pointer-events:none;transform:translate3d(var(--king-x,0px),var(--king-y,0px),34px) rotateY(var(--king-ry,0deg)) rotateX(var(--king-rx,0deg));transform-origin:50% 75%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.42));transition:transform .28s cubic-bezier(.2,.7,.2,1),filter .3s}
-    .chess-king:after{content:"";position:absolute;left:17%;right:17%;bottom:4px;height:13px;border-radius:50%;background:rgba(214,174,104,.34);filter:blur(12px)}
-    .hero-card:hover .chess-king{filter:drop-shadow(0 18px 24px rgba(198,166,107,.22))}
-    .hero-card .avatar{position:relative;z-index:3;width:78px;height:78px;border-radius:18px}
-    .hero-card h3,.hero-card>p,.hero-card .availability,.hero-card .mini-stats{position:relative;z-index:3}
-    .hero-card h3{max-width:65%}
-    .mini-stat{transform:translateZ(12px);transition:transform .28s,border-color .3s,background .3s}
-    .service,.project,.quote-card{transform:perspective(900px) rotateX(var(--card-rx,0deg)) rotateY(var(--card-ry,0deg)) translateY(var(--card-lift,0px));transform-style:preserve-3d;will-change:transform}
-    .service:hover,.project:hover,.quote-card:hover{--card-lift:-5px}
-    .project-visual,.iconbox,.quote-mark{transform:translateZ(12px)}
-    @media(max-width:600px){.chess-king{width:82px;height:112px;right:14px;top:14px}.hero-card .avatar{width:64px;height:64px}.hero-card h3{max-width:72%}}
-    @media(prefers-reduced-motion:reduce){.chess-king,.hero-card,.service,.project,.quote-card{transform:none!important;transition:none!important}}
+
 
     .avatar{width:104px;height:104px;border-radius:22px;object-fit:cover;border:1px solid rgba(198,166,107,.42);background:#302719;box-shadow:0 8px 26px rgba(0,0,0,.25)}
     .hero-card h3{font-size:1.35rem;margin:18px 0 4px}.hero-card p{color:var(--muted);margin:0}
@@ -135,19 +123,6 @@
         </div>
       </div>
       <aside class="hero-card">
-        <svg class="chess-king" viewBox="0 0 120 160" role="img" aria-label="Gold chess king">
-          <defs>
-            <linearGradient id="kingGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c8"/><stop offset=".28" stop-color="#d8ad62"/><stop offset=".58" stop-color="#76501f"/><stop offset=".82" stop-color="#f0d18e"/><stop offset="1" stop-color="#8d632c"/></linearGradient>
-            <linearGradient id="kingDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#17120c"/><stop offset=".5" stop-color="#51402a"/><stop offset="1" stop-color="#0b0b0d"/></linearGradient>
-          </defs>
-          <path d="M53 8h14v13h13v12H67v13H53V33H40V21h13z" fill="url(#kingGold)" stroke="#f7dfad" stroke-width="1.4"/>
-          <path d="M38 49Q60 38 82 49L76 63Q88 76 86 94L99 128Q102 136 94 141H26Q18 136 21 128L34 94Q32 76 44 63z" fill="url(#kingDark)" stroke="url(#kingGold)" stroke-width="3"/>
-          <path d="M39 51Q60 44 81 51L76 62Q60 68 44 62z" fill="url(#kingGold)"/>
-          <path d="M36 94Q60 104 84 94L91 116Q60 128 29 116z" fill="url(#kingGold)" opacity=".9"/>
-          <path d="M25 129Q60 139 95 129L101 143Q60 154 19 143z" fill="url(#kingGold)" stroke="#f4d89e" stroke-width="1.5"/>
-          <path d="M18 145Q60 157 102 145L108 153Q60 166 12 153z" fill="url(#kingDark)" stroke="#c99c53" stroke-width="2"/>
-          <path d="M46 72Q60 78 74 72M40 86Q60 94 80 86" fill="none" stroke="#d8b16d" stroke-width="2" opacity=".75"/>
-        </svg>
         <img class="avatar" src="profile.jpg" alt="Portrait of Ziad Ahmed" onerror="this.style.display='none'">
         <h3>Ziad Ahmed Mohamed</h3>
         <p>Data Analyst focused on analytics, reporting and business intelligence.</p>
@@ -266,32 +241,6 @@
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
     document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
-    // The king subtly follows pointer movement across the hero and content cards.
-    const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const heroCard=document.querySelector('.hero-card');
-    const king=document.querySelector('.chess-king');
-    const tiltCards=document.querySelectorAll('.service,.project,.quote-card,.mini-stat');
-    if(!reduceMotion){
-      const setKing=(x,y,rx,ry)=>{
-        if(!king)return;
-        king.style.setProperty('--king-x',x+'px');
-        king.style.setProperty('--king-y',y+'px');
-        king.style.setProperty('--king-rx',rx+'deg');
-        king.style.setProperty('--king-ry',ry+'deg');
-      };
-      if(heroCard){
-        heroCard.addEventListener('pointermove',e=>{
-          const r=heroCard.getBoundingClientRect();
-          const x=(e.clientX-r.left)/r.width-.5;
-          const y=(e.clientY-r.top)/r.height-.5;
-          heroCard.style.transform='perspective(1000px) rotateX('+(-y*3.2)+'deg) rotateY('+(x*4)+'deg)';
-          setKing(x*13,y*9,-y*7,x*10);
-        });
-        heroCard.addEventListener('pointerleave',()=>{
-          heroCard.style.transform='';
-          setKing(0,0,0,0);
-        });
-      }
       tiltCards.forEach(card=>{
         card.addEventListener('pointermove',e=>{
           const r=card.getBoundingClientRect();
