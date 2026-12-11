@@ -8,9 +8,9 @@
   <title>Ziad Ahmed | Data Analyst & BI Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#080d18;--panel:#101827;--panel2:#131f31;--text:#edf4ff;--muted:#9aabc2;--blue:#65a8ff;--cyan:#61e2d0;--line:rgba(165,190,225,.14);--max:1120px}
+    :root{--bg:#090b10;--panel:#12151c;--panel2:#191d26;--text:#f3efe7;--muted:#a9a39a;--blue:#c6a66b;--cyan:#ead9b8;--line:rgba(214,190,145,.16);--max:1120px}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}
     body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(35,103,180,.17),transparent 36%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.65}
     a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
@@ -68,9 +68,20 @@
     .contact-panel{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:35px;background:linear-gradient(110deg,rgba(35,91,150,.25),rgba(17,31,49,.95));border:1px solid rgba(101,168,255,.25);border-radius:20px}
     .contact-panel h2{font-size:2rem}.contact-panel p{color:var(--muted);margin:10px 0 0}.contact-links{display:flex;gap:10px;flex-wrap:wrap}
     footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .perspective-section{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(198,166,107,.035),transparent 72%)}
+    .perspective-section:before{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(198,166,107,.08);border-radius:50%;right:-190px;top:15%;box-shadow:0 0 0 38px rgba(198,166,107,.018),0 0 0 78px rgba(198,166,107,.012);pointer-events:none}
+    .quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;position:relative}
+    .quote-card{min-height:245px;padding:27px 25px 23px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(24,27,34,.96),rgba(15,17,23,.96));display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;transition:transform .25s,border-color .25s}
+    .quote-card:hover{transform:translateY(-6px);border-color:rgba(198,166,107,.48)}
+    .quote-mark{font:600 4.5rem/.7 'Cormorant Garamond',serif;color:var(--blue);opacity:.9}
+    .quote-card p{font:600 clamp(1.45rem,2.2vw,2rem)/1.2 'Cormorant Garamond',serif;letter-spacing:-.015em;color:var(--text);margin:22px 0 30px}
+    .quote-label{font-size:.66rem;letter-spacing:.18em;font-weight:700;color:var(--blue)}
+    .quote-featured{background:linear-gradient(145deg,rgba(198,166,107,.13),rgba(18,21,28,.98));border-color:rgba(198,166,107,.3)}
+    .signature-line{display:flex;align-items:center;justify-content:center;gap:17px;margin-top:32px;color:var(--muted);font-size:.68rem;font-weight:700;letter-spacing:.22em}
+    .signature-line i{width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--blue))}
     .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
-    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:35px;padding-top:75px}.hero-card{max-width:470px}.services,.projects{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr}.section-head{display:block}.section-desc{margin-top:12px}}
-    @media(max-width:600px){.wrap{width:min(var(--max),calc(100% - 30px))}.nav-inner{height:66px}.menu{display:block}.nav-links{display:none;position:absolute;top:65px;left:0;right:0;padding:18px 22px 22px;background:#0c1422;border-bottom:1px solid var(--line);flex-direction:column;gap:14px}.nav-links.open{display:flex}.hero{padding:65px 0 50px;min-height:auto}h1{font-size:3.15rem}.hero-copy{font-size:1rem}section{padding:54px 0}.services,.projects,.certs{grid-template-columns:1fr}.role{grid-template-columns:1fr;gap:5px}.contact-panel{display:block;padding:25px}.contact-links{margin-top:22px}.project-visual{height:140px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:7px}}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:35px;padding-top:75px}.hero-card{max-width:470px}.services,.projects{grid-template-columns:repeat(2,1fr)}.quote-grid{grid-template-columns:1fr 1fr}.quote-card:last-child{grid-column:1/-1;min-height:190px}.about-grid{grid-template-columns:1fr}.section-head{display:block}.section-desc{margin-top:12px}}
+    @media(max-width:600px){.wrap{width:min(var(--max),calc(100% - 30px))}.nav-inner{height:66px}.menu{display:block}.nav-links{display:none;position:absolute;top:65px;left:0;right:0;padding:18px 22px 22px;background:#0c1422;border-bottom:1px solid var(--line);flex-direction:column;gap:14px}.nav-links.open{display:flex}.hero{padding:65px 0 50px;min-height:auto}h1{font-size:3.15rem}.hero-copy{font-size:1rem}section{padding:54px 0}.services,.projects,.certs,.quote-grid{grid-template-columns:1fr}.quote-card:last-child{grid-column:auto;min-height:220px}.signature-line{gap:9px;font-size:.58rem;letter-spacing:.14em}.signature-line i{width:18px}.role{grid-template-columns:1fr;gap:5px}.contact-panel{display:block;padding:25px}.contact-links{margin-top:22px}.project-visual{height:140px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:7px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{animation:none!important;transition:none!important}}
   </style>
 </head>
@@ -80,7 +91,7 @@
       <a class="brand" href="#home">Z<span>.</span>AHMED</a>
       <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
       <div class="nav-links" id="navLinks">
-        <a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+        <a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#perspective">Perspective</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
       </div>
     </div>
   </nav>
@@ -147,6 +158,21 @@
           <article class="project reveal"><div class="project-visual" style="background:linear-gradient(135deg,#49375d,#17263d)"><div class="dash-ui"><div class="dash-box"><b>Finance</b><i></i></div><div class="dash-box"><b>Python</b><i></i></div><div class="dash-box"><b>Analysis</b><div class="bars"><span style="height:48%"></span><span style="height:65%"></span><span style="height:87%"></span><span style="height:58%"></span><span style="height:95%"></span></div></div></div></div><div class="project-type">Python · Data analysis</div><h3>Financial Data Analysis</h3><p>Exploratory financial analysis using Pandas and Matplotlib to examine data and visualize key patterns.</p><div class="project-links"><a href="https://www.kaggle.com/code/ziadahmed965/finance-analysis" target="_blank" rel="noopener">View on Kaggle ↗</a></div></article>
           <article class="project reveal"><div class="project-visual" style="background:linear-gradient(135deg,#174d55,#17263d)"><div class="dash-ui"><div class="dash-box"><b>Tips</b><i></i></div><div class="dash-box"><b>Model</b><i></i></div><div class="dash-box"><b>Predict</b><div class="bars"><span style="height:42%"></span><span style="height:76%"></span><span style="height:61%"></span><span style="height:88%"></span><span style="height:70%"></span></div></div></div></div><div class="project-type">Streamlit · Machine learning</div><h3>Tips Prediction App</h3><p>Interactive app that demonstrates a simple machine-learning workflow for restaurant tip prediction.</p><div class="project-links"><a href="https://tipsdash.streamlit.app/" target="_blank" rel="noopener">Try the app ↗</a></div></article>
         </div>
+      </div>
+    </section>
+
+    <section id="perspective" class="perspective-section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="section-kicker">The way I see data</div><h2>A few principles<br>behind the numbers.</h2></div>
+          <p class="section-desc">Because meaningful analysis is measured by the decisions it helps people make.</p>
+        </div>
+        <div class="quote-grid">
+          <article class="quote-card reveal"><span class="quote-mark">“</span><p>Clarity is not a design choice. It is a business advantage.</p><span class="quote-label">01 — CLARITY</span></article>
+          <article class="quote-card quote-featured reveal"><span class="quote-mark">“</span><p>Good analysis doesn't end with an insight. It starts a better decision.</p><span class="quote-label">02 — IMPACT</span></article>
+          <article class="quote-card reveal"><span class="quote-mark">“</span><p>Numbers show what happened. Context reveals what should happen next.</p><span class="quote-label">03 — PERSPECTIVE</span></article>
+        </div>
+        <div class="signature-line reveal"><span>OBSERVE</span><i></i><span>UNDERSTAND</span><i></i><span>DECIDE</span></div>
       </div>
     </section>
 
